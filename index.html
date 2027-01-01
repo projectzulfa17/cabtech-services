@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAB-Tech Service Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f7f7;
+      --card: #ffffff;
+      --ink: #0f292e;
+      --muted: #52696e;
+      --line: #d6e3e5;
+      --accent: #0f766e;
+      --accent-2: #115e59;
+      --accent-soft: #e6f4f2;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --err-bg: #fee2e2;
+      --err-ink: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 41, 46, 0.06);
+    }
+
+    body.theme-alat { --accent: #0f766e; --accent-2: #115e59; --accent-soft: #e6f4f2; }
+    body.theme-simpan { --accent: #0369a1; --accent-2: #075985; --accent-soft: #e0f2fe; }
+    body.theme-uji { --accent: #6d28d9; --accent-2: #5b21b6; --accent-soft: #ede9fe; }
+    body.theme-katalog { --accent: #b45309; --accent-2: #92400e; --accent-soft: #fef3c7; }
+    body.theme-admin { --accent: #1e293b; --accent-2: #0f172a; --accent-soft: #e2e8f0; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 96px; }
+
+    .portal-header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .brand-logo { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; background: var(--accent-soft); padding: 4px; }
+    .brand-text h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
+    .lang-btn { border: 0; background: transparent; padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; cursor: pointer; color: var(--muted); }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    .header-admin-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .header-admin-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .chip-btn { border: 0; background: var(--card); color: var(--accent-2); font-weight: 700; font-size: 0.74rem; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; color: var(--accent-2); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .row, .row-3 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin: 8px 0 4px; color: var(--ink); }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+    .busy-box { margin: 12px 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 0.84rem; }
+    .busy-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+    button.btn-primary, button.btn-secondary {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 0;
+    }
+    button.btn-primary { background: var(--accent); color: #fff; }
+    button.btn-primary:hover { background: var(--accent-2); }
+    button.btn-secondary { background: var(--accent-soft); color: var(--accent-2); border: 1px solid var(--line); }
+
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-ink); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-ink); }
+
+    .return-collapse { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .return-collapse summary {
+      padding: 11px 14px;
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .return-body { padding: 12px 14px 14px; }
+    .lookup-box { background: var(--bg); padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+    .lookup-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .lookup-row button { width: auto; margin-top: 0; padding: 9px 14px; }
+    .lookup-hint, .link-hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .cal-wrap iframe { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--bg); font-weight: 700; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: var(--accent-soft); }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-2); font-size: 0.75rem; font-weight: 700; }
+    .btn-sm { border: 0; border-radius: 7px; padding: 5px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; margin: 2px 2px 0 0; }
+    .btn-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .btn-err { background: var(--err-bg); color: var(--err-ink); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+    .catalog-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .catalog-sub { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .catalog-ext-btn { text-decoration: none; background: var(--accent); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; }
+    .catalog-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .cat-tab { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .cat-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .catalog-frame-wrap iframe { width: 100%; height: 680px; border: 1px solid var(--line); border-radius: 12px; }
+
+    .portal-footer { text-align: center; margin-top: 26px; font-size: 0.82rem; color: var(--muted); }
+    .portal-footer a { color: var(--accent-2); font-weight: 700; text-decoration: none; }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+    }
+  </style>
+</head>
+<body class="theme-alat">
+  <div class="wrap">
+    <header class="portal-header">
+      <div class="brand-row">
+        <img id="cabLogo" class="brand-logo" alt="CAB-Tech Logo" style="display:none;" />
+        <div class="brand-text">
+          <h1 data-i18n="portalTitle">CAB-Tech Service Portal</h1>
+          <p data-i18n="portalSubtitle">Layanan Laboratorium &amp; Manajemen Alat</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="btnLangId" class="lang-btn active" onclick="setLang('id')">ID</button>
+          <button type="button" id="btnLangEn" class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+
+        <button type="button" class="header-admin-btn" onclick="openTab('tabAdmin','theme-admin',this)" data-i18n="tabAdmin">⚙️ Administrasi</button>
+
+        <div id="syncChip" class="sync-chip" title="Jumlah item aktif pada MASTER_ALAT dan KATALOG_HARGA">
+          <span class="dot"></span>
+          <span id="syncStatus" data-i18n="statusLoading">Memuat opsi...</span>
+          <span id="syncDesc" class="sync-desc"></span>
+          <button type="button" class="chip-btn" onclick="loadOptions();loadMatrix();" data-i18n="btnRefresh">Refresh</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Portal Navigation">
+      <button type="button" class="tab-btn theme-alat active" onclick="openTab('tabAlat','theme-alat',this)" data-i18n="tabAlat">🔬 Peminjaman Alat</button>
+      <button type="button" class="tab-btn theme-simpan" onclick="openTab('tabSimpan','theme-simpan',this)" data-i18n="tabSimpan">🧪 Penyimpanan Sampel</button>
+      <button type="button" class="tab-btn theme-uji" onclick="openTab('tabUji','theme-uji',this)" data-i18n="tabUji">🧬 Layanan Pengujian</button>
+      <button type="button" class="tab-btn theme-katalog" onclick="openTab('tabKatalog','theme-katalog',this)" data-i18n="tabKatalog">📋 Katalog Harga</button>
+    </nav>
+
+    <!-- TAB 1: PEMINJAMAN & PENGEMBALIAN ALAT -->
+    <section id="tabAlat" class="tab-panel active">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="hBookingForm">Form Peminjaman Alat</h2>
+          <form id="bookingForm">
+            <div class="row">
+              <div><label data-i18n="lblName">Nama Pemohon</label><input id="nama" required data-i18n-ph="phName" placeholder="Contoh: Zulfa Afifah" /></div>
+              <div><label data-i18n="lblEmail">Email Notifikasi</label><input id="email" type="email" required placeholder="nama@unpad.ac.id" /></div>
+            </div>
+            <div class="row">
+              <div><label data-i18n="lblAffiliation">Instansi / Unit</label><input id="instansi" data-i18n-ph="phAffiliation" placeholder="Lab / Prodi" /></div>
+              <div><label data-i18n="lblCatalogOpt">Kode Katalog (Opsional)</label><select id="katalog"></select></div>
+            </div>
+            <div><label data-i18n="lblTool">Kode / Nama Alat</label><select id="alat" required></select></div>
+            <div class="row-3">
+              <div><label data-i18n="lblDate">Tanggal Booking</label><input id="tglMulai" type="date" required /></div>
+              <div><label data-i18n="lblStart">Jam Mulai (WIB)</label><input id="jamMulai" type="time" value="08:00" required /></div>
+              <div><label data-i18n="lblEnd">Jam Selesai (WIB)</label><input id="jamSelesai" type="time" value="10:00" required /></div>
+            </div>
+            <div class="busy-box">
+              <strong data-i18n="busyTitle">Slot Terpakai pada Tanggal &amp; Alat Terpilih:</strong>
+              <ul id="busyList"></ul>
+            </div>
+            <button id="btnSubmit" class="btn-primary" type="submit" data-i18n="btnSubmitBooking">Ajukan Peminjaman</button>
+            <div id="msg" class="msg"></div>
+          </form>
+
+          <details id="returnDetails" class="return-collapse">
+            <summary>
+              <span data-i18n="hReturnForm">Form Pengembalian Alat</span>
+              <small data-i18n="returnSummaryHint">Klik untuk membuka</small>
+            </summary>
+            <div class="return-body">
+              <div class="lookup-box">
+                <label data-i18n="lblReturnLookup">Cari Booking Aktif (Nama, ID Tiket, atau Email)</label>
+                <div class="lookup-row">
+                  <input id="retLookup" data-i18n-ph="phReturnLookup" placeholder="Contoh: Zulfa, CAB-A-2612-001, atau email" />
+                  <button type="button" class="btn-secondary" onclick="searchActiveBookings()" data-i18n="btnFindBooking">Cari</button>
+                </div>
+                <select id="retActiveSelect" onchange="applySelectedBooking()">
+                  <option value="" data-i18n="optSelectActive">-- Pilih dari booking aktif --</option>
+                </select>
+                <div id="retLookupMsg" class="lookup-hint"></div>
+              </div>
+
+              <form id="returnForm">
+                <div class="row">
+                  <div><label data-i18n="lblTicket">ID Tiket Peminjaman</label><input id="retTicket" required placeholder="CAB-A-2612-001" /></div>
+                  <div><label data-i18n="lblName">Nama Pemohon</label><input id="retNama" required /></div>
+                </div>
+                <div class="row">
+                  <div><label data-i18n="lblReturnDate">Tanggal Kembali</label><input id="retTgl" type="date" required /></div>
+                  <div>
+                    <label data-i18n="lblCondition">Kondisi Alat</label>
+                    <select id="retKondisi">
+                      <option value="Baik" data-i18n="condGood">Baik</option>
+                      <option value="Butuh Perbaikan" data-i18n="condRepair">Butuh Perbaikan</option>
+                    </select>
+                  </div>
+                </div>
+                <div><label data-i18n="lblNotes">Catatan / Kendala</label><textarea id="retCatatan" rows="2"></textarea></div>
+                <button id="btnReturn" class="btn-secondary" type="submit" data-i18n="btnReturn">Laporkan Pengembalian</button>
+                <div id="msgReturn" class="msg"></div>
+              </form>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="hCalendar">Google Calendar Alat</h2>
+          <div class="cal-wrap">
+            <iframe src="https://calendar.google.com/calendar/embed?src=c_8856cfb2d96745a51c0e5b308df30deb4d386390e4ce5e122ec008671e23a882%40group.calendar.google.com&ctz=Asia%2FJakarta" loading="lazy"></iframe>
+          </div>
+          <h2 style="margin-top:16px;" data-i18n="hMatrix">Tabel Status Alat</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thCode">Kode</th>
+                  <th data-i18n="thCat">Kategori</th>
+                  <th data-i18n="thTool">Nama Alat</th>
+                  <th data-i18n="thSchedule">Jadwal Booking</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody">
+                <tr><td colspan="4" data-i18n="loading">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PENYIMPANAN SAMPEL -->
+    <section id="tabSimpan" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="hSimpanForm">Form Pengajuan Penyimpanan Sampel</h2>
+        <form id="simpanForm">
+          <div class="row">
+            <div><label data-i18n="lblName">Nama Pemohon</label><input id="sNama" required /></div>
+            <div><label data-i18n="lblEmail">Email Notifikasi</label><input id="sEmail" type="email" required /></div>
+          </div>
+          <div class="row">
+            <div><label data-i18n="lblAffiliation">Instansi / Unit</label><input id="sInstansi" /></div>
+            <div><label data-i18n="lblSampleType">Jenis Sampel</label><input id="sJenis" required data-i18n-ph="phSampleType" placeholder="Misal: Tissue / RNA / DNA / Benih" /></div>
+          </div>
+          <div class="row-3">
+            <div><label data-i18n="lblQtyUnit">Jumlah &amp; Satuan</label><input id="sJumlah" required data-i18n-ph="phQtyUnit" placeholder="Misal: 12 tube" /></div>
+            <div>
+              <label data-i18n="lblStorageCond">Kondisi Penyimpanan</label>
+              <select id="sKondisi">
+                <option value="Freezer (-80°C)" data-i18n="condFreezer">Freezer (-80°C)</option>
+                <option value="Chiller (2–8°C)" data-i18n="condChiller">Chiller (2–8°C)</option>
+                <option value="Room Temp" data-i18n="condRoom">Room Temp</option>
+              </select>
+            </div>
+            <div><label data-i18n="lblContainer">Wadah / Box</label><input id="sWadah" data-i18n-ph="phContainer" placeholder="Misal: Cryobox A / Rak 2" /></div>
+          </div>
+          <div class="row-3">
+            <div>
+              <label data-i18n="lblDelivery">Metode Serah Sampel</label>
+              <select id="sMetode">
+                <option value="Drop Sendiri" data-i18n="delivSelf">Drop Sendiri</option>
+                <option value="Kurir" data-i18n="delivCourier">Kurir</option>
+              </select>
+            </div>
+            <div><label data-i18n="lblDuration">Durasi Simpan (Hari)</label><input id="sDurasi" type="number" value="30" min="1" required /></div>
+            <div><label data-i18n="lblDropDate">Rencana Tanggal Masuk</label><input id="sTgl" type="date" required /></div>
+          </div>
+          <button id="btnSimpan" class="btn-primary" type="submit" data-i18n="btnSimpan">Ajukan Penyimpanan</button>
+          <div id="msgSimpan" class="msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAYANAN PENGUJIAN -->
+    <section id="tabUji" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="hUjiForm">Form Permintaan Pengujian Sampel</h2>
+        <form id="ujiForm">
+          <div class="row">
+            <div><label data-i18n="lblName">Nama Pemohon</label><input id="uNama" required /></div>
+            <div><label data-i18n="lblEmail">Email Notifikasi</label><input id="uEmail" type="email" required /></div>
+          </div>
+          <div class="row">
+            <div><label data-i18n="lblAffiliation">Instansi / Unit</label><input id="uInstansi" /></div>
+            <div><label data-i18n="lblCatalog">Katalog / Jenis Layanan</label><select id="uKatalog"></select></div>
+          </div>
+          <div class="row-3">
+            <div><label data-i18n="lblTestName">Nama Pengujian</label><input id="uNamaUji" required data-i18n-ph="phTestName" placeholder="Misal: HRM PCR / Uji Prolin" /></div>
+            <div><label data-i18n="lblSampleCount">Jumlah Sampel</label><input id="uJumlah" required data-i18n-ph="phSampleCount" placeholder="Misal: 24 sampel" /></div>
+            <div><label data-i18n="lblHandoverDate">Rencana Tanggal Serah Sampel</label><input id="uTgl" type="date" required /></div>
+          </div>
+          <button id="btnUji" class="btn-primary" type="submit" data-i18n="btnUji">Ajukan Pengujian</button>
+          <div id="msgUji" class="msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: KATALOG HARGA -->
+    <section id="tabKatalog" class="tab-panel">
+      <div class="card catalog-card">
+        <div class="catalog-head">
+          <div>
+            <h2>Katalog Harga Layanan CAB-Tech</h2>
+            <p class="catalog-sub">Pilih kategori layanan atau buka katalog interaktif pada tab terpisah.</p>
+          </div>
+          <div class="catalog-actions">
+            <a class="catalog-ext-btn" href="https://projectzulfa17.github.io/cabtech-catalog/" target="_blank" rel="noopener">Buka Halaman Penuh ↗</a>
+          </div>
+        </div>
+
+        <div class="catalog-tabs" role="tablist" aria-label="Kategori Katalog">
+          <button type="button" class="cat-tab active" data-cat="L-CAB" onclick="switchCatalogTab('L-CAB',this)">L-CAB Layanan</button>
+          <button type="button" class="cat-tab" data-cat="S-CAB" onclick="switchCatalogTab('S-CAB',this)">S-CAB Sewa Alat</button>
+          <button type="button" class="cat-tab" data-cat="C-CAB" onclick="switchCatalogTab('C-CAB',this)">C-CAB Bahan</button>
+          <button type="button" class="cat-tab" data-cat="A-CAB" onclick="switchCatalogTab('A-CAB',this)">A-CAB Operator</button>
+        </div>
+
+        <div class="catalog-frame-wrap">
+          <iframe id="catalogFrame" src="https://projectzulfa17.github.io/cabtech-catalog/?cat=L-CAB" loading="lazy" title="Katalog Harga CAB-Tech"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ADMINISTRASI -->
+    <section id="tabAdmin" class="tab-panel">
+      <div id="adminLoginCard" class="card" style="max-width:460px;margin:0 auto;">
+        <h2 data-i18n="hAdminLogin">Login Admin / Lab Manager</h2>
+        <div><label data-i18n="lblPin">Password / PIN</label><input id="adminPin" type="password" data-i18n-ph="phPin" placeholder="Masukkan password admin" /></div>
+        <div><label data-i18n="lblOfficer">Nama Petugas (opsional)</label><input id="adminName" placeholder="Dr. Nono / Admin CAB" /></div>
+        <button class="btn-primary" type="button" onclick="loginAdmin()" data-i18n="btnLogin">Masuk Panel Administrasi</button>
+        <div id="msgAdminLogin" class="msg"></div>
+      </div>
+
+      <div id="adminPanel" style="display:none;">
+        <div class="card" style="margin-bottom:14px;">
+          <h2 data-i18n="hAdmAlat">Antrean Approval: Peminjaman Alat</h2>
+          <p class="link-hint" data-i18n="linkHint">Klik baris tiket untuk membuka Form Pengembalian dan mengisi otomatis ID Tiket &amp; Nama Pemohon.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thTicket">Tiket</th>
+                  <th data-i18n="thApplicant">Pemohon</th>
+                  <th data-i18n="thToolSched">Alat &amp; Jadwal</th>
+                  <th data-i18n="thStatusRet">Status / Kembali</th>
+                  <th data-i18n="thAction">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admAlatBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <h2 data-i18n="hAdmSimpan">Antrean: Penyimpanan Sampel</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thTicket">Tiket</th>
+                  <th data-i18n="thApplicant">Pemohon</th>
+                  <th data-i18n="thSample">Sampel</th>
+                  <th data-i18n="lblStorageCond">Kondisi</th>
+                  <th data-i18n="lblDelivery">Serah</th>
+                  <th data-i18n="thDue">Jatuh Tempo</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admSimpanBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="hAdmUji">Antrean: Pengujian Sampel</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thTicket">Tiket</th>
+                  <th data-i18n="thApplicant">Pemohon</th>
+                  <th data-i18n="thTest">Pengujian</th>
+                  <th data-i18n="thEstLink">Estimasi / Link</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admUjiBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <span data-i18n="footerCreditPrefix">Center of Advanced Breeding Technique - Universitas Padjadjaran · Built by</span>
+      <a href="https://www.linkedin.com/in/zulfa-afifah-708469253/" target="_blank" rel="noopener">Zulfa Afifah</a>
+    </footer>
+  </div>
+
+  <a id="waContactBtn" class="wa-float" href="https://wa.me/6285199380629" target="_blank" rel="noopener" aria-label="Hubungi WA">
+    <span class="wa-icon" aria-hidden="true">💬</span>
+    <span class="wa-label" data-i18n="btnWa">Hubungi WA</span>
+  </a>
+
+  <script>
+    const CAB_API_URL = 'https://script.google.com/macros/s/AKfycbxjOAFbtWwfM8QrCA6DqhooO3l0z4WOZPttWPHeNlqF-QPykws9OWwnN8nzQxCgc6t2/exec';
+    const CAB_WA_PHONE = '6285199380629';
+    let CAB_LAST_TICKET = '';
+
+    const I18N = {
+      id: {
+        portalTitle: 'CAB-Tech Service Portal',
+        portalSubtitle: 'Layanan Laboratorium & Manajemen Alat',
+        tabAlat: '🔬 Peminjaman Alat',
+        tabSimpan: '🧪 Penyimpanan Sampel',
+        tabUji: '🧬 Layanan Pengujian',
+        tabKatalog: '📋 Katalog Harga',
+        tabAdmin: '⚙️ Administrasi',
+        hBookingForm: 'Form Peminjaman Alat',
+        hReturnForm: 'Form Pengembalian Alat',
+        returnSummaryHint: 'Klik untuk membuka',
+        lblReturnLookup: 'Cari Booking Aktif (Nama, ID Tiket, atau Email)',
+        phReturnLookup: 'Contoh: Zulfa, CAB-A-2612-001, atau email',
+        btnFindBooking: 'Cari',
+        optSelectActive: '-- Pilih dari booking aktif --',
+        hCalendar: 'Google Calendar Alat',
+        hMatrix: 'Tabel Status Alat',
+        hSimpanForm: 'Form Pengajuan Penyimpanan Sampel',
+        hUjiForm: 'Form Permintaan Pengujian Sampel',
+        linkHint: 'Klik baris tiket untuk membuka Form Pengembalian dan mengisi otomatis ID Tiket & Nama Pemohon.',
+        hAdminLogin: 'Login Admin / Lab Manager',
+        hAdmAlat: 'Antrean Approval: Peminjaman Alat',
+        hAdmSimpan: 'Antrean: Penyimpanan Sampel',
+        hAdmUji: 'Antrean: Pengujian Sampel',
+        lblName: 'Nama Pemohon',
+        lblEmail: 'Email Notifikasi',
+        lblAffiliation: 'Instansi / Unit',
+        lblTool: 'Kode / Nama Alat',
+        lblCatalog: 'Katalog / Jenis Layanan',
+        lblCatalogOpt: 'Kode Katalog (Opsional)',
+        lblDate: 'Tanggal Booking',
+        lblStart: 'Jam Mulai (WIB)',
+        lblEnd: 'Jam Selesai (WIB)',
+        lblTicket: 'ID Tiket Peminjaman',
+        lblReturnDate: 'Tanggal Kembali',
+        lblCondition: 'Kondisi Alat',
+        condGood: 'Baik',
+        condRepair: 'Butuh Perbaikan',
+        lblNotes: 'Catatan / Kendala',
+        lblSampleType: 'Jenis Sampel',
+        lblQtyUnit: 'Jumlah & Satuan',
+        lblStorageCond: 'Kondisi Penyimpanan',
+        condFreezer: 'Freezer (-80°C)',
+        condChiller: 'Chiller (2–8°C)',
+        condRoom: 'Room Temp',
+        lblContainer: 'Wadah / Box',
+        lblDelivery: 'Metode Serah Sampel',
+        delivSelf: 'Drop Sendiri',
+        delivCourier: 'Kurir',
+        lblDuration: 'Durasi Simpan (Hari)',
+        lblDropDate: 'Rencana Tanggal Masuk',
+        lblTestName: 'Nama Pengujian',
+        lblSampleCount: 'Jumlah Sampel',
+        lblHandoverDate: 'Rencana Tanggal Serah Sampel',
+        lblPin: 'Password / PIN',
+        lblOfficer: 'Nama Petugas (opsional)',
+        phName: 'Contoh: Zulfa Afifah',
+        phAffiliation: 'Lab / Prodi',
+        phOptional: 'Opsional',
+        phSampleType: 'Misal: Tissue / RNA / DNA / Benih',
+        phQtyUnit: 'Misal: 12 tube',
+        phContainer: 'Misal: Cryobox A / Rak 2',
+        phTestName: 'Misal: HRM PCR / Uji Prolin',
+        phSampleCount: 'Misal: 24 sampel',
+        phPin: 'Masukkan password admin',
+        btnSubmitBooking: 'Ajukan Peminjaman',
+        btnReturn: 'Laporkan Pengembalian',
+        btnSimpan: 'Ajukan Penyimpanan',
+        btnUji: 'Ajukan Pengujian',
+        btnLogin: 'Masuk Panel Administrasi',
+        btnRefresh: 'Refresh',
+        btnWa: 'Hubungi WA',
+        busyTitle: 'Slot Terpakai pada Tanggal & Alat Terpilih:',
+        busyPick: 'Pilih alat dan tanggal.',
+        busyChecking: 'Memeriksa slot...',
+        busyNone: 'Belum ada booking di tanggal ini.',
+        thCode: 'Kode',
+        thCat: 'Kategori',
+        thTool: 'Nama Alat',
+        thSchedule: 'Jadwal Booking',
+        thTicket: 'Tiket',
+        thApplicant: 'Pemohon',
+        thToolSched: 'Alat & Jadwal',
+        thStatusRet: 'Status / Kembali',
+        thSample: 'Sampel',
+        thDue: 'Jatuh Tempo',
+        thTest: 'Pengujian',
+        thEstLink: 'Estimasi / Link',
+        thStatus: 'Status',
+        thAction: 'Aksi',
+        loading: 'Memuat data...',
+        empty: 'Kosong.',
+        noTools: 'Belum ada data alat.',
+        pickTool: '-- Pilih Alat --',
+        optOptional: '-- Opsional --',
+        emptyList: 'Kosong (0 item)',
+        statusReady: 'Siap',
+        statusLoading: 'Memuat opsi...',
+        statusErr: 'Gagal API',
+        syncDescOk: 'alat / katalog termuat',
+        syncTooltip: 'Jumlah item aktif pada MASTER_ALAT dan KATALOG_HARGA',
+        footerCreditPrefix: 'Center of Advanced Breeding Technique - Universitas Padjadjaran · Built by',
+        actApprove: 'Setujui',
+        actReject: 'Tolak',
+        actVerifyReturn: 'Verifikasi Kembali',
+        actReceiveSample: 'Terima',
+        actPickedUp: 'Sudah Diambil',
+        actReceiveTest: 'Sample Diterima',
+        actStartTest: 'Sedang Diuji',
+        actDoneTest: 'Selesai',
+        actReturnSampleTest: 'Sampel Dikembalikan',
+        promptNote: 'Catatan admin / kekurangan sampel (opsional):',
+        promptEst: 'Estimasi selesai (contoh: 2027-01-10, opsional):',
+        promptLink: 'Link hasil / laporan Google Drive (opsional):',
+        waMsg: 'Halo Admin CAB-Tech, saya ingin bertanya terkait layanan lab'
+      },
+      en: {
+        portalTitle: 'CAB-Tech Service Portal',
+        portalSubtitle: 'Laboratory Services & Equipment Management',
+        tabAlat: '🔬 Equipment Booking',
+        tabSimpan: '🧪 Sample Storage',
+        tabUji: '🧬 Laboratory Testing',
+        tabKatalog: '📋 Price Catalog',
+        tabAdmin: '⚙️ Administration',
+        hBookingForm: 'Equipment Booking Form',
+        hReturnForm: 'Equipment Return Form',
+        returnSummaryHint: 'Click to expand',
+        lblReturnLookup: 'Find Active Booking (Name, Ticket ID, or Email)',
+        phReturnLookup: 'e.g., Zulfa, CAB-A-2612-001, or email',
+        btnFindBooking: 'Search',
+        optSelectActive: '-- Select from active bookings --',
+        hCalendar: 'Equipment Google Calendar',
+        hMatrix: 'Equipment Status Table',
+        hSimpanForm: 'Sample Storage Request Form',
+        hUjiForm: 'Sample Testing Request Form',
+        linkHint: 'Click a ticket row to open the Return Form and auto-fill Ticket ID & Applicant Name.',
+        hAdminLogin: 'Admin / Lab Manager Login',
+        hAdmAlat: 'Approval Queue: Equipment Booking',
+        hAdmSimpan: 'Queue: Sample Storage',
+        hAdmUji: 'Queue: Sample Testing',
+        lblName: 'Applicant Name',
+        lblEmail: 'Notification Email',
+        lblAffiliation: 'Institution / Unit',
+        lblTool: 'Equipment Code / Name',
+        lblCatalog: 'Catalog / Service Type',
+        lblCatalogOpt: 'Catalog Code (Optional)',
+        lblDate: 'Booking Date',
+        lblStart: 'Start Time (WIB)',
+        lblEnd: 'End Time (WIB)',
+        lblTicket: 'Booking Ticket ID',
+        lblReturnDate: 'Return Date',
+        lblCondition: 'Equipment Condition',
+        condGood: 'Good',
+        condRepair: 'Needs Repair',
+        lblNotes: 'Notes / Issues',
+        lblSampleType: 'Sample Type',
+        lblQtyUnit: 'Quantity & Unit',
+        lblStorageCond: 'Storage Condition',
+        condFreezer: 'Freezer (-80°C)',
+        condChiller: 'Chiller (2–8°C)',
+        condRoom: 'Room Temp',
+        lblContainer: 'Container / Box',
+        lblDelivery: 'Handover Method',
+        delivSelf: 'Drop-off',
+        delivCourier: 'Courier',
+        lblDuration: 'Storage Duration (Days)',
+        lblDropDate: 'Planned Drop-off Date',
+        lblTestName: 'Test Name',
+        lblSampleCount: 'Sample Count',
+        lblHandoverDate: 'Planned Handover Date',
+        lblPin: 'Password / PIN',
+        lblOfficer: 'Officer Name (optional)',
+        phName: 'e.g., Zulfa Afifah',
+        phAffiliation: 'Lab / Department',
+        phOptional: 'Optional',
+        phSampleType: 'e.g., Tissue / RNA / DNA / Seeds',
+        phQtyUnit: 'e.g., 12 tubes',
+        phContainer: 'e.g., Cryobox A / Rack 2',
+        phTestName: 'e.g., HRM PCR / Proline Assay',
+        phSampleCount: 'e.g., 24 samples',
+        phPin: 'Enter admin password',
+        btnSubmitBooking: 'Submit Booking',
+        btnReturn: 'Report Return',
+        btnSimpan: 'Submit Storage',
+        btnUji: 'Submit Testing',
+        btnLogin: 'Enter Administration Panel',
+        btnRefresh: 'Refresh',
+        btnWa: 'Contact WA',
+        busyTitle: 'Booked Slots for Selected Date & Equipment:',
+        busyPick: 'Select equipment and date.',
+        busyChecking: 'Checking slots...',
+        busyNone: 'No bookings on this date.',
+        thCode: 'Code',
+        thCat: 'Category',
+        thTool: 'Equipment',
+        thSchedule: 'Booking Schedule',
+        thTicket: 'Ticket',
+        thApplicant: 'Applicant',
+        thToolSched: 'Equipment & Schedule',
+        thStatusRet: 'Status / Return',
+        thSample: 'Sample',
+        thDue: 'Due Date',
+        thTest: 'Test',
+        thEstLink: 'Estimate / Link',
+        thStatus: 'Status',
+        thAction: 'Action',
+        loading: 'Loading data...',
+        empty: 'Empty.',
+        noTools: 'No equipment data.',
+        pickTool: '-- Select Equipment --',
+        optOptional: '-- Optional --',
+        emptyList: 'Empty (0 items)',
+        statusReady: 'Ready',
+        statusLoading: 'Loading options...',
+        statusErr: 'API Error',
+        syncDescOk: 'tools / catalog loaded',
+        syncTooltip: 'Active entries loaded from MASTER_ALAT and KATALOG_HARGA',
+        footerCreditPrefix: 'Center of Advanced Breeding Technique - Universitas Padjadjaran · Built by',
+        actApprove: 'Approve',
+        actReject: 'Reject',
+        actVerifyReturn: 'Verify Return',
+        actReceiveSample: 'Receive',
+        actPickedUp: 'Picked Up',
+        actReceiveTest: 'Sample Received',
+        actStartTest: 'In Progress',
+        actDoneTest: 'Completed',
+        actReturnSampleTest: 'Return Sample',
+        promptNote: 'Admin notes / missing sample details (optional):',
+        promptEst: 'Estimated completion (e.g., 2027-01-10, optional):',
+        promptLink: 'Result / Google Drive report link (optional):',
+        waMsg: 'Hello CAB-Tech Admin, I would like to ask about lab services'
+      }
+    };
+
+    let currentLang = 'id';
+    let savedAdminPin = '';
+    let cachedOptions = null;
+    let cachedMatrix = null;
+    let cachedQueue = null;
+    let activeBookingMatches = [];
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.id[key] || key;
+    }
+
+    async function apiGet(action, params = {}) {
+      const url = new URL(CAB_API_URL);
+      url.searchParams.set('api', '1');
+      url.searchParams.set('action', action);
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
+      });
+      const res = await fetch(url.toString(), { method: 'GET' });
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error((json && json.error) || 'API GET failed');
+      return json.data;
+    }
+
+    async function apiPost(action, extra = {}) {
+      const res = await fetch(CAB_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...extra })
+      });
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error((json && json.error) || 'API POST failed');
+      return json.data;
+    }
+
+    function syncWaLink(ticketId) {
+      if (ticketId) CAB_LAST_TICKET = String(ticketId).trim();
+      const el = document.getElementById('waContactBtn');
+      if (!el) return;
+      const ticketPart = CAB_LAST_TICKET ? ` (${CAB_LAST_TICKET})` : '';
+      const msg = `${t('waMsg')}${ticketPart}.`;
+      const labelEl = el.querySelector('.wa-label') || el;
+      labelEl.textContent = t('btnWa');
+      el.href = `https://wa.me/${CAB_WA_PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        el.placeholder = t(key);
+      });
+      const chip = document.getElementById('syncChip');
+      if (chip) chip.title = t('syncTooltip');
+      document.getElementById('btnLangId').classList.toggle('active', currentLang === 'id');
+      document.getElementById('btnLangEn').classList.toggle('active', currentLang === 'en');
+
+      syncWaLink();
+      if (cachedOptions) renderOptions(cachedOptions);
+      if (cachedMatrix) renderMatrix(cachedMatrix);
+      if (cachedQueue) renderAdminQueue(cachedQueue);
+    }
+
+    function setLang(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'id';
+      try { localStorage.setItem('cabtech_lang', currentLang); } catch (_) {}
+      applyI18n();
+    }
+
+    function openTab(id, themeClass, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn, .header-admin-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById(id);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      document.body.className = themeClass || 'theme-alat';
+    }
+
+    function switchCatalogTab(cat, btn) {
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const frame = document.getElementById('catalogFrame');
+      if (frame) frame.src = `https://projectzulfa17.github.io/cabtech-catalog/?cat=${encodeURIComponent(cat)}`;
+    }
+
+    function showMsg(elId, text, isErr) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'msg ' + (isErr ? 'err' : 'ok');
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function loadLogo() {
+      try {
+        const res = await apiGet('logo');
+        const img = document.getElementById('cabLogo');
+        if (img && res && res.uri) {
+          img.src = res.uri;
+          img.style.display = 'block';
+        }
+      } catch (_) {}
+    }
+
+    function renderOptions(data) {
+      const tools = (data && data.tools) || [];
+      const catalog = (data && data.catalog) || [];
+      const prevTool = document.getElementById('alat').value;
+      const prevCat = document.getElementById('katalog').value;
+      const prevUCat = document.getElementById('uKatalog').value;
+
+      document.getElementById('syncStatus').textContent = 'OK (' + tools.length + '/' + catalog.length + ')';
+      document.getElementById('syncDesc').textContent = t('syncDescOk');
+      document.getElementById('syncChip').title = t('syncTooltip') + ' — ' + tools.length + ' / ' + catalog.length;
+
+      document.getElementById('alat').innerHTML = tools.length
+        ? `<option value="">${esc(t('pickTool'))}</option>` + tools.map(item => `<option value="${esc(item.code)}">${esc(item.label || (item.code + ' — ' + item.name))}</option>`).join('')
+        : `<option value="">${esc(t('emptyList'))}</option>`;
+
+      const catHtml = catalog.length
+        ? `<option value="">${esc(t('optOptional'))}</option>` + catalog.map(c => `<option value="${esc(c.code)}">${esc(c.code)} — ${esc(c.name || c.label)}</option>`).join('')
+        : `<option value="">${esc(t('emptyList'))}</option>`;
+      document.getElementById('katalog').innerHTML = catHtml;
+      document.getElementById('uKatalog').innerHTML = catHtml;
+
+      if (prevTool) document.getElementById('alat').value = prevTool;
+      if (prevCat) document.getElementById('katalog').value = prevCat;
+      if (prevUCat) document.getElementById('uKatalog').value = prevUCat;
+      loadBusySlots();
+    }
+
+    async function loadOptions() {
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = t('statusLoading');
+      document.getElementById('syncDesc').textContent = '';
+      try {
+        const data = await apiGet('options');
+        cachedOptions = data;
+        renderOptions(data);
+      } catch (err) {
+        statusEl.textContent = t('statusErr');
+        document.getElementById('syncDesc').textContent = '';
+        showMsg('msg', (currentLang === 'en' ? 'Failed to load options: ' : 'Gagal memuat opsi: ') + err.message, true);
+      }
+    }
+
+    async function loadBusySlots() {
+      const tool = document.getElementById('alat').value;
+      const date = document.getElementById('tglMulai').value;
+      const busyEl = document.getElementById('busyList');
+      if (!tool || !date) { busyEl.innerHTML = `<li>${esc(t('busyPick'))}</li>`; return; }
+      busyEl.innerHTML = `<li>${esc(t('busyChecking'))}</li>`;
+      try {
+        const slots = await apiGet('busy', { tool, start: date, end: date });
+        busyEl.innerHTML = (!slots || !slots.length)
+          ? `<li>${esc(t('busyNone'))}</li>`
+          : slots.map(s => `<li><strong>${esc(s.start)}–${esc(s.end)}</strong> (${esc(s.ticket)})</li>`).join('');
+      } catch (_) {
+        busyEl.innerHTML = `<li>${esc(t('statusErr'))}</li>`;
+      }
+    }
+
+    async function searchActiveBookings() {
+      const q = (document.getElementById('retLookup').value || '').trim();
+      const msgEl = document.getElementById('retLookupMsg');
+      const sel = document.getElementById('retActiveSelect');
+      if (!q) {
+        msgEl.textContent = currentLang === 'en' ? 'Enter a name, ticket ID, or email.' : 'Masukkan nama, ID Tiket, atau email.';
+        return;
+      }
+      msgEl.textContent = currentLang === 'en' ? 'Searching...' : 'Mencari...';
+      try {
+        const rows = await apiGet('returnLookup', { q });
+        activeBookingMatches = rows || [];
+        if (!activeBookingMatches.length) {
+          sel.innerHTML = `<option value="">${esc(t('optSelectActive'))}</option>`;
+          msgEl.textContent = currentLang === 'en' ? 'No active bookings found.' : 'Tidak ada booking aktif yang cocok.';
+          return;
+        }
+        sel.innerHTML = `<option value="">${esc(t('optSelectActive'))}</option>` + activeBookingMatches.map((r, i) =>
+          `<option value="${i}">${esc(r.ticket)} — ${esc(r.nama)} · ${esc(r.alat)} (${esc(r.tanggal || '')}, ${esc(r.status || '')})</option>`
+        ).join('');
+        sel.value = '0';
+        applySelectedBooking();
+        msgEl.textContent = (currentLang === 'en' ? 'Found ' : 'Ditemukan ') + activeBookingMatches.length + (currentLang === 'en' ? ' booking(s).' : ' booking aktif.');
+      } catch (err) {
+        msgEl.textContent = err.message;
+      }
+    }
+
+    function applySelectedBooking() {
+      const idx = Number(document.getElementById('retActiveSelect').value);
+      if (isNaN(idx) || !activeBookingMatches[idx]) return;
+      const item = activeBookingMatches[idx];
+      document.getElementById('retTicket').value = item.ticket || '';
+      document.getElementById('retNama').value = item.nama || '';
+    }
+
+    function renderMatrix(rows) {
+      document.getElementById('matrixBody').innerHTML = (!rows || !rows.length)
+        ? `<tr><td colspan="4">${esc(t('noTools'))}</td></tr>`
+        : rows.map(r => `<tr><td><strong>${esc(r.code)}</strong></td><td><span class="badge">${esc(r.category)}</span></td><td>${esc(r.label || r.name)}</td><td>${esc(r.booking)}</td></tr>`).join('');
+    }
+
+    async function loadMatrix() {
+      try {
+        const rows = await apiGet('matrix');
+        cachedMatrix = rows;
+        renderMatrix(rows);
+      } catch (_) {}
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      try {
+        const res = await apiPost('submitBooking', {
+          payload: {
+            lang: currentLang,
+            nama: document.getElementById('nama').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            instansi: document.getElementById('instansi').value.trim(),
+            alat: document.getElementById('alat').value,
+            katalog: document.getElementById('katalog').value,
+            tglMulai: document.getElementById('tglMulai').value,
+            jamMulai: document.getElementById('jamMulai').value,
+            jamSelesai: document.getElementById('jamSelesai').value
+          }
+        });
+        syncWaLink(res && res.ticket);
+        const txt = currentLang === 'en'
+          ? `Success! Ticket ${res.ticket} submitted (${res.alat}, ${res.start}–${res.end}). Status: ${res.status}.`
+          : `Berhasil! Tiket ${res.ticket} diajukan (${res.alat}, ${res.start}–${res.end}). Status: ${res.status}.`;
+        showMsg('msg', txt, false);
+        document.getElementById('retTicket').value = res.ticket;
+        document.getElementById('retNama').value = document.getElementById('nama').value.trim();
+        loadBusySlots();
+        loadMatrix();
+      } catch (err) {
+        showMsg('msg', (currentLang === 'en' ? 'Error: ' : 'Gagal: ') + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('returnForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('btnReturn');
+      btn.disabled = true;
+      try {
+        const res = await apiPost('submitReturn', {
+          payload: {
+            lang: currentLang,
+            ticketId: document.getElementById('retTicket').value.trim(),
+            nama: document.getElementById('retNama').value.trim(),
+            tglKembali: document.getElementById('retTgl').value,
+            kondisi: document.getElementById('retKondisi').value,
+            catatan: document.getElementById('retCatatan').value.trim()
+          }
+        });
+        syncWaLink(res && res.ticket);
+        const txt = currentLang === 'en'
+          ? `Return recorded for ticket ${res.ticket} (${res.status}).`
+          : `Pengembalian tiket ${res.ticket} tercatat (${res.status}).`;
+        showMsg('msgReturn', txt, false);
+      } catch (err) {
+        showMsg('msgReturn', (currentLang === 'en' ? 'Error: ' : 'Gagal: ') + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('simpanForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpan');
+      btn.disabled = true;
+      try {
+        const res = await apiPost('submitStorage', {
+          payload: {
+            lang: currentLang,
+            nama: document.getElementById('sNama').value.trim(),
+            email: document.getElementById('sEmail').value.trim(),
+            instansi: document.getElementById('sInstansi').value.trim(),
+            jenisSampel: document.getElementById('sJenis').value.trim(),
+            jumlah: document.getElementById('sJumlah').value.trim(),
+            kondisiSimpan: document.getElementById('sKondisi').value,
+            wadahBox: document.getElementById('sWadah').value.trim(),
+            metodeSerah: document.getElementById('sMetode').value,
+            durasiHari: document.getElementById('sDurasi').value,
+            tglMasuk: document.getElementById('sTgl').value
+          }
+        });
+        syncWaLink(res && res.ticket);
+        const txt = currentLang === 'en'
+          ? `Success! Ticket ${res.ticket} recorded. Due date: ${res.dueDate}.`
+          : `Berhasil! Tiket ${res.ticket} tercatat. Jatuh tempo: ${res.dueDate}.`;
+        showMsg('msgSimpan', txt, false);
+      } catch (err) {
+        showMsg('msgSimpan', (currentLang === 'en' ? 'Error: ' : 'Gagal: ') + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('ujiForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('btnUji');
+      btn.disabled = true;
+      try {
+        const res = await apiPost('submitTesting', {
+          payload: {
+            lang: currentLang,
+            nama: document.getElementById('uNama').value.trim(),
+            email: document.getElementById('uEmail').value.trim(),
+            instansi: document.getElementById('uInstansi').value.trim(),
+            katalog: document.getElementById('uKatalog').value,
+            namaUji: document.getElementById('uNamaUji').value.trim(),
+            jumlahSampel: document.getElementById('uJumlah').value.trim(),
+            tglTerima: document.getElementById('uTgl').value
+          }
+        });
+        syncWaLink(res && res.ticket);
+        const txt = currentLang === 'en'
+          ? `Success! Ticket ${res.ticket} queued for testing.`
+          : `Berhasil! Tiket ${res.ticket} masuk antrean pengujian.`;
+        showMsg('msgUji', txt, false);
+      } catch (err) {
+        showMsg('msgUji', (currentLang === 'en' ? 'Error: ' : 'Gagal: ') + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function loginAdmin() {
+      const pin = document.getElementById('adminPin').value.trim();
+      try {
+        await apiPost('adminVerify', { pin });
+        savedAdminPin = pin;
+        document.getElementById('adminLoginCard').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        loadAdminQueue();
+      } catch (err) {
+        showMsg('msgAdminLogin', err.message, true);
+      }
+    }
+
+    function linkTicketToReturn(ticketId, nama) {
+      document.getElementById('retTicket').value = ticketId;
+      document.getElementById('retNama').value = nama;
+      const details = document.getElementById('returnDetails');
+      if (details) details.open = true;
+      const btn = document.querySelector('.tab-btn.theme-alat');
+      openTab('tabAlat', 'theme-alat', btn);
+      if (details) details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderAdminQueue(q) {
+      document.getElementById('admAlatBody').innerHTML = (q.alat || []).map(r => `
+        <tr class="clickable-row" onclick="linkTicketToReturn('${esc(r.ticket)}','${esc(r.nama)}')">
+          <td><strong>${esc(r.ticket)}</strong></td>
+          <td>${esc(r.nama)}<br><small>${esc(r.email)}</small></td>
+          <td>${esc(r.alat)}<br><small>${esc(r.jadwal)}</small></td>
+          <td><span class="badge">${esc(r.status)}</span>${r.kondisiKembali ? '<br><small>' + esc(r.kondisiKembali) + '</small>' : ''}${r.diprosesOleh ? '<br><small>' + esc(r.diprosesOleh) + '</small>' : ''}</td>
+          <td onclick="event.stopPropagation()">
+            <button class="btn-sm btn-ok" onclick="actAdmin('ALAT','${esc(r.ticket)}','SETUJU_PINJAM')">${esc(t('actApprove'))}</button>
+            <button class="btn-sm btn-err" onclick="actAdmin('ALAT','${esc(r.ticket)}','TOLAK_PINJAM')">${esc(t('actReject'))}</button>
+            <button class="btn-sm btn-warn" onclick="actAdmin('ALAT','${esc(r.ticket)}','VERIFIKASI_KEMBALI')">${esc(t('actVerifyReturn'))}</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="5">${esc(t('empty'))}</td></tr>`;
+
+      document.getElementById('admSimpanBody').innerHTML = (q.simpan || []).map(r => `
+        <tr>
+          <td><strong>${esc(r.ticket)}</strong></td>
+          <td>${esc(r.nama)}<br><small>${esc(r.email)}</small></td>
+          <td>${esc(r.sampel)}</td>
+          <td>${esc(r.kondisi || '-')}<br><small>${esc(r.wadah || '-')}</small></td>
+          <td>${esc(r.metode || '-')}</td>
+          <td>${esc(r.jatuhTempo)}</td>
+          <td><span class="badge">${esc(r.status)}</span>${r.diprosesOleh ? '<br><small>' + esc(r.diprosesOleh) + '</small>' : ''}</td>
+          <td>
+            <button class="btn-sm btn-ok" onclick="actAdmin('SIMPAN','${esc(r.ticket)}','TERIMA_SAMPEL')">${esc(t('actReceiveSample'))}</button>
+            <button class="btn-sm btn-warn" onclick="actAdmin('SIMPAN','${esc(r.ticket)}','AMBIL_SAMPEL')">${esc(t('actPickedUp'))}</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="8">${esc(t('empty'))}</td></tr>`;
+
+      document.getElementById('admUjiBody').innerHTML = (q.uji || []).map(r => `
+        <tr>
+          <td><strong>${esc(r.ticket)}</strong></td>
+          <td>${esc(r.nama)}<br><small>${esc(r.email)}</small></td>
+          <td>${esc(r.uji)}</td>
+          <td>${esc(r.estimasi || '-')}<br>${r.linkHasil ? `<a href="${esc(r.linkHasil)}" target="_blank">Link</a>` : ''}</td>
+          <td><span class="badge">${esc(r.status)}</span>${r.diprosesOleh ? '<br><small>' + esc(r.diprosesOleh) + '</small>' : ''}</td>
+          <td>
+            <button class="btn-sm btn-ok" onclick="actAdmin('UJI','${esc(r.ticket)}','TERIMA_UJI')">${esc(t('actReceiveTest'))}</button>
+            <button class="btn-sm btn-warn" onclick="actAdmin('UJI','${esc(r.ticket)}','MULAI_UJI')">${esc(t('actStartTest'))}</button>
+            <button class="btn-sm btn-ok" onclick="actAdmin('UJI','${esc(r.ticket)}','SELESAI_UJI')">${esc(t('actDoneTest'))}</button>
+            <button class="btn-sm btn-err" onclick="actAdmin('UJI','${esc(r.ticket)}','KEMBALIKAN_UJI')">${esc(t('actReturnSampleTest'))}</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="6">${esc(t('empty'))}</td></tr>`;
+    }
+
+    async function loadAdminQueue() {
+      try {
+        const q = await apiPost('adminQueue', { pin: savedAdminPin });
+        cachedQueue = q;
+        renderAdminQueue(q);
+      } catch (_) {}
+    }
+
+    async function actAdmin(modul, ticketId, action) {
+      const catatan = prompt(t('promptNote'), '');
+      if (catatan === null) return;
+      let linkHasil = '', estimasi = '';
+      if (action === 'MULAI_UJI' || action === 'TERIMA_UJI') {
+        estimasi = prompt(t('promptEst'), '') || '';
+      }
+      if (action === 'SELESAI_UJI') {
+        linkHasil = prompt(t('promptLink'), '') || '';
+      }
+      try {
+        const res = await apiPost('adminAction', {
+          pin: savedAdminPin,
+          payload: {
+            modul, ticketId, action, catatan, linkHasil, estimasi,
+            adminName: document.getElementById('adminName').value.trim() || 'Admin/Lab Manager'
+          }
+        });
+        alert((currentLang === 'en' ? 'Done! ' : 'Berhasil! ') + res.ticket + ' -> ' + res.status);
+        loadAdminQueue();
+        loadMatrix();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    document.getElementById('alat').addEventListener('change', loadBusySlots);
+    document.getElementById('tglMulai').addEventListener('change', loadBusySlots);
+
+    try {
+      const saved = localStorage.getItem('cabtech_lang');
+      if (saved === 'en' || saved === 'id') currentLang = saved;
+    } catch (_) {}
+
+    const today = todayISO();
+    ['tglMulai', 'retTgl', 'sTgl', 'uTgl'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = today;
+    });
+    document.body.className = 'theme-alat';
+    applyI18n();
+    loadLogo();
+    loadOptions();
+    loadMatrix();
+  </script>
+</body>
+</html>
