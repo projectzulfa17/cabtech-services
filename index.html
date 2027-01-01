@@ -902,15 +902,6 @@
       if (!img) return;
       if (img.complete && img.naturalWidth > 0) {
         img.style.display = 'block';
-        return;
-      }
-      try {
-        const res = await apiGet('logo');
-        if (res && res.uri) {
-          img.src = res.uri;
-          img.style.display = 'block';
-        }
-      } catch (_) {}
     }
 
     function renderOptions(data) {
