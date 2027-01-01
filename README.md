@@ -46,14 +46,18 @@ https://projectzulfa17.github.io/cabtech-catalog/
 
 ## Project Contributions
 
-**Zulfa Afifah**
+**Developed by Zulfa Afifah** as part of the CAB-Tech laboratory service digitalization initiative.
 
-- Laboratory service workflow planning.
-- Frontend interface development and organization.
-- Service request information structure.
-- User interface content development.
-- Integration planning with the laboratory service catalogue.
+Key contributions:
+- Laboratory service workflow planning and organization.
+- Frontend interface development and UI content design.
+- Service request structure and information management.
+- Integration with the laboratory service catalogue.
 - Support for laboratory administration digitalization.
+
+## Acknowledgments
+
+The CAB-Tech logo was designed by Putri Fajar Chaerul Ramdhani.
 
 ## Project Affiliation
 
