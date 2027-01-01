@@ -1,74 +1,47 @@
 # CAB-Tech | Laboratory Service Portal
 
-A web-based frontend interface designed to facilitate laboratory service requests at the Center for Advanced Breeding Techniques (CAB-Tech), Faculty of Agriculture, Universitas Padjadjaran, Indonesia.
+A web-based portal for accessing and requesting laboratory services at the Center for Advanced Breeding Techniques (CAB-Tech), Faculty of Agriculture, Universitas Padjadjaran, Indonesia.
 
 ## About the Project
 
-The CAB-Tech Laboratory Service Portal was developed to support the digitalization of laboratory service administration and improve accessibility for laboratory users.
-
-The portal provides a centralized interface for students, researchers, and other users to access laboratory service information and initiate service requests.
-
-This initiative contributes to the development of CAB-Tech under the SATREPS Indonesia–Japan collaborative research project.
+Developed as part of CAB-Tech's laboratory service digitalization initiative under the SATREPS Indonesia–Japan collaborative research project, this portal provides students, researchers, and other users with a centralized interface to access laboratory services and submit service requests.
 
 ## Key Features
 
-- **Service Request Interface:** Provides access to laboratory service request procedures.
-- **Service Information:** Displays relevant service details.
-- **Catalogue Integration:** Connects users with services listed in the CAB-Tech catalogue.
-- **User-Friendly Navigation:** Organizes service request information in an accessible interface.
-- **Frontend-Based Interface:** Supports the laboratory service request workflow through a web-based platform.
+- Laboratory service information and request forms.
+- Integration with the CAB-Tech service catalogue.
+- Structured service request workflow.
+- User-friendly web interface.
 
-## Project Objectives
+## Technology Stack
 
-- Simplify access to laboratory service requests.
-- Support structured laboratory service administration.
-- Improve the organization of service request information.
-- Facilitate integration between the service catalogue and request procedures.
-- Contribute to laboratory workflow digitalization.
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Google Apps Script
+- **Data Management:** Google Sheets
+- **Hosting:** GitHub Pages
 
-## Project Scope
+## Project Links
 
-This repository contains the frontend interface of the CAB-Tech Laboratory Service Portal.
+- **Service Portal:** https://projectzulfa17.github.io/cabtech-services/
+- **Facilities & Services Catalogue:** https://projectzulfa17.github.io/cabtech-catalog/
 
-The portal is designed to support service request interactions, while administrative processes and backend components are managed separately where applicable.
+## Development & Credits
 
-## Live Website
+**Website Development:** Zulfa Afifah
 
-**CAB-Tech Laboratory Service Portal**
+Developed to support CAB-Tech's laboratory service administration, covering workflow planning, frontend development, and service catalogue integration, with coding assistance from Google Gemini.
 
-https://projectzulfa17.github.io/cabtech-services/
-
-## Related Project
-
-**CAB-Tech Laboratory Facilities & Services Catalogue**
-
-https://projectzulfa17.github.io/cabtech-catalog/
-
-## Project Contributions
-
-**Developed by Zulfa Afifah** as part of the CAB-Tech laboratory service digitalization initiative.
-
-Key contributions:
-- Laboratory service workflow planning and organization.
-- Frontend interface development and UI content design.
-- Service request structure and information management.
-- Integration with the laboratory service catalogue.
-- Support for laboratory administration digitalization.
-
-## Acknowledgments
-
-The CAB-Tech logo was designed by Putri Fajar Chaerul Ramdhani.
+**CAB-Tech Logo Design:** Putri Fajar Chaerul Ramdhani
 
 ## Project Affiliation
 
 **Center for Advanced Breeding Techniques (CAB-Tech)**  
-Faculty of Agriculture  
-Universitas Padjadjaran, Indonesia
+Faculty of Agriculture, Universitas Padjadjaran, Indonesia
 
-**Associated Research Collaboration:**  
+**Associated Project:**  
 Science and Technology Research Partnership for Sustainable Development (SATREPS)  
 Indonesia–Japan Collaborative Research Project
 
 ## Project Status
 
-Under continuous development and improvement.
+Under continuous development.
