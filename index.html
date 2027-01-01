@@ -57,7 +57,15 @@
       justify-content: space-between;
     }
     .brand-row { display: flex; align-items: center; gap: 14px; }
-    .brand-logo { width: auto; height: 44px; object-fit: contain; border-radius: 6px; background: var(--accent-soft); padding: 0; }
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: transparent;
+      padding: 0;
+    }
     .brand-text h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
     .brand-text p { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
 
@@ -218,13 +226,32 @@
       font-size: 0.88rem;
       box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
     }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        height: 36px;
+        max-width: 170px;
+      }
+      .wa-float {
+        right: 14px;
+        bottom: 14px;
+        padding: 10px 14px;
+        font-size: 0.84rem;
+      }
+    }
   </style>
 </head>
 <body class="theme-alat">
   <div class="wrap">
     <header class="portal-header">
       <div class="brand-row">
-        <img id="cabLogo" class="brand-logo" alt="CAB-Tech Logo" style="display:none;" />
+        <img
+          id="cabLogo"
+          class="brand-logo"
+          src="https://lh3.googleusercontent.com/d/1fvk_UyJ5ouiSI_y1zUHRT6qR2uZsT4dJ"
+          alt="CAB-Tech Logo"
+          onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1fvk_UyJ5ouiSI_y1zUHRT6qR2uZsT4dJ';"
+        />
         <div class="brand-text">
           <h1 data-i18n="portalTitle">CAB-Tech Service Portal</h1>
           <p data-i18n="portalSubtitle">Layanan Laboratorium &amp; Manajemen Alat</p>
@@ -871,10 +898,15 @@
     }
 
     async function loadLogo() {
+      const img = document.getElementById('cabLogo');
+      if (!img) return;
+      if (img.complete && img.naturalWidth > 0) {
+        img.style.display = 'block';
+        return;
+      }
       try {
         const res = await apiGet('logo');
-        const img = document.getElementById('cabLogo');
-        if (img && res && res.uri) {
+        if (res && res.uri) {
           img.src = res.uri;
           img.style.display = 'block';
         }
@@ -1212,6 +1244,19 @@
         alert('Error: ' + err.message);
       }
     }
+
+    window.addEventListener('message', event => {
+      const d = event && event.data;
+      if (!d || d.type !== 'CAB_OPEN_TAB') return;
+      if (d.tab === 'tabSimpan') {
+        openTab('tabSimpan', 'theme-simpan', document.querySelector('.tab-btn.theme-simpan'));
+      } else if (d.tab === 'tabUji') {
+        openTab('tabUji', 'theme-uji', document.querySelector('.tab-btn.theme-uji'));
+      } else {
+        openTab('tabAlat', 'theme-alat', document.querySelector('.tab-btn.theme-alat'));
+      }
+      document.querySelector('.tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     document.getElementById('alat').addEventListener('change', loadBusySlots);
     document.getElementById('tglMulai').addEventListener('change', loadBusySlots);
